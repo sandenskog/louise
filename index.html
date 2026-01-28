@@ -28,33 +28,16 @@
             line-height: 1.6;
         }
 
-        header {
-            background: var(--awl-dark);
-            padding: 2rem;
+        .logo-container {
             text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: var(--shadow);
+            padding: 3rem 2rem 2rem;
         }
 
-        .logo {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--awl-white);
-            letter-spacing: 0.3em;
-            margin-bottom: 0.5rem;
-        }
-
-        .logo span {
-            color: var(--awl-accent);
-        }
-
-        .tagline {
-            color: var(--awl-gray);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
+        .logo-img {
+            width: 40%;
+            max-width: 400px;
+            min-width: 200px;
+            height: auto;
         }
 
         main {
@@ -244,6 +227,130 @@
             display: block;
         }
 
+        /* Schabloner-sektion styling */
+        .section-divider {
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--awl-dark), transparent);
+        }
+
+        .section-divider h2 {
+            background: var(--awl-light);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            position: relative;
+            font-size: 1.5rem;
+            color: var(--awl-dark);
+        }
+
+        .section-divider p {
+            color: var(--awl-gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .schablon-warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .schablon-warning-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .schablon-warning-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .schablon-warning-text strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #856404;
+        }
+
+        .schablon-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .schablon-table th,
+        .schablon-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .schablon-table th {
+            background: var(--awl-light);
+            font-weight: 600;
+            color: var(--awl-dark);
+        }
+
+        .schablon-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .schablon-table .value {
+            font-weight: 600;
+            color: var(--awl-accent);
+        }
+
+        .schablon-source {
+            font-size: 0.7rem;
+            color: var(--awl-gray);
+            margin-top: 0.75rem;
+            font-style: italic;
+        }
+
+        .schablon-card {
+            background: var(--awl-white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .schablon-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--awl-light);
+        }
+
+        .schablon-badge {
+            display: inline-block;
+            background: var(--awl-accent);
+            color: white;
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-left: 0.5rem;
+        }
+
         footer {
             text-align: center;
             padding: 2rem;
@@ -256,23 +363,28 @@
                 grid-template-columns: 1fr;
             }
 
-            .logo {
-                font-size: 2rem;
+            .logo-img {
+                width: 60%;
+                min-width: 180px;
             }
 
             main {
                 padding: 1rem;
             }
+
+            .schablon-warning {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">ÅWL<span>.</span></div>
-        <div class="tagline">Arkitekter</div>
-    </header>
-
     <main>
+        <div class="logo-container">
+            <img src="logo.png" alt="ÅWL Arkitekter" class="logo-img">
+        </div>
+
         <div class="intro">
             <h1>Arkitektens Verktygslåda</h1>
             <p>Interaktiva beräkningsverktyg för vardagen</p>
@@ -850,6 +962,327 @@
                 </div>
             </div>
         </div>
+
+        <!-- SCHABLONER SEKTION -->
+        <div class="section-divider">
+            <h2>📊 Schabloner & Referensvärden</h2>
+            <p>Uppskattningar för tidiga skeden – använd med omdöme</p>
+        </div>
+
+        <div class="schablon-warning">
+            <div class="schablon-warning-icon">⚠️</div>
+            <div class="schablon-warning-text">
+                <strong>Observera: Schablonvärden är uppskattningar</strong>
+                Dessa värden är branschgenomsnitt och referensvärden från studier – inte projektspecifika beräkningar. 
+                Verkliga värden varierar kraftigt beroende på projektets förutsättningar, materialval och utförande. 
+                Använd för tidiga bedömningar och jämförelser, men verifiera alltid med detaljerade beräkningar i senare skeden.
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Klimatpåverkan / BTA -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌍</div>
+                    <div>
+                        <div class="card-title">Klimatpåverkan<span class="schablon-badge">Schablon</span></div>
+                        <div class="card-subtitle">kg CO₂e/m² BTA för byggskedet (A1-A5)</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--awl-gray); margin-bottom: 1rem;">
+                    Referensvärden baserade på KTH:s studie av 68 svenska byggnader. Avser klimatskärm, bärande konstruktion och innerväggar enligt klimatdeklarationslagen.
+                </p>
+                <table class="schablon-table">
+                    <thead>
+                        <tr>
+                            <th>Byggnadstyp</th>
+                            <th>Medel</th>
+                            <th>Median</th>
+                            <th>Gränsvärde 2025</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Flerbostadshus</td>
+                            <td class="value">340</td>
+                            <td>320</td>
+                            <td>375</td>
+                        </tr>
+                        <tr>
+                            <td>Småhus</td>
+                            <td class="value">280</td>
+                            <td>260</td>
+                            <td>390</td>
+                        </tr>
+                        <tr>
+                            <td>Kontor</td>
+                            <td class="value">320</td>
+                            <td>300</td>
+                            <td>355</td>
+                        </tr>
+                        <tr>
+                            <td>Skola</td>
+                            <td class="value">300</td>
+                            <td>280</td>
+                            <td>340</td>
+                        </tr>
+                        <tr>
+                            <td>Förskola</td>
+                            <td class="value">310</td>
+                            <td>290</td>
+                            <td>340</td>
+                        </tr>
+                        <tr>
+                            <td>Övriga byggnader</td>
+                            <td class="value">–</td>
+                            <td>–</td>
+                            <td>460</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="schablon-source">
+                    Källa: Boverket/KTH "Referensvärden för klimatpåverkan vid uppförande av byggnader" (2023), 
+                    Boverkets rapport 2023:20 om gränsvärden
+                </div>
+            </div>
+
+            <!-- Klimatpåverkan beräkning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <div>
+                        <div class="card-title">Klimatutsläpp snabbkalkyl<span class="schablon-badge">Schablon</span></div>
+                        <div class="card-subtitle">Uppskatta totalt CO₂e för projekt</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Byggnadstyp</label>
+                    <select id="klimat-typ" onchange="calcKlimat()">
+                        <option value="340">Flerbostadshus (340 kg/m²)</option>
+                        <option value="280">Småhus (280 kg/m²)</option>
+                        <option value="320">Kontor (320 kg/m²)</option>
+                        <option value="300">Skola (300 kg/m²)</option>
+                        <option value="310">Förskola (310 kg/m²)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Total BTA</label>
+                    <div class="input-row">
+                        <input type="number" id="klimat-bta" placeholder="BTA" oninput="calcKlimat()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Uppskattat klimatutsläpp</div>
+                    <div class="result-value" id="klimat-result">0 ton CO₂e</div>
+                    <div class="result-hint" id="klimat-hint">Byggskede A1-A5</div>
+                </div>
+                <div class="info-box">
+                    Baserat på schablonvärden. Trästomme kan ge 20-40% lägre värden, 
+                    betongstomme kan ligga högre. Solceller kan öka med upp till 5%.
+                </div>
+            </div>
+
+            <!-- Klimatpåverkan per byggdel -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏗️</div>
+                    <div>
+                        <div class="card-title">Klimatfördelning<span class="schablon-badge">Schablon</span></div>
+                        <div class="card-subtitle">Typisk fördelning per byggdel</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--awl-gray); margin-bottom: 1rem;">
+                    Ungefärlig fördelning av klimatpåverkan för flerbostadshus med betongstomme.
+                </p>
+                <table class="schablon-table">
+                    <thead>
+                        <tr>
+                            <th>Byggdel</th>
+                            <th>Andel av A1-A5</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stomme (inkl. bjälklag)</td>
+                            <td class="value">50-60%</td>
+                        </tr>
+                        <tr>
+                            <td>Grund/husunderbyggnad</td>
+                            <td class="value">10-20%</td>
+                        </tr>
+                        <tr>
+                            <td>Fasad/klimatskärm</td>
+                            <td class="value">10-15%</td>
+                        </tr>
+                        <tr>
+                            <td>Yttertak</td>
+                            <td class="value">5-10%</td>
+                        </tr>
+                        <tr>
+                            <td>Innerväggar</td>
+                            <td class="value">5-10%</td>
+                        </tr>
+                        <tr>
+                            <td>Transport + byggspill (A4-A5)</td>
+                            <td class="value">10-15%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="schablon-source">
+                    Källa: Boverket/KTH referensvärdesstudien 2023. Betong/stål/armering står för ~60% av total klimatpåverkan.
+                </div>
+            </div>
+
+            <!-- Installationer schablon -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⚙️</div>
+                    <div>
+                        <div class="card-title">Installationer<span class="schablon-badge">Schablon</span></div>
+                        <div class="card-subtitle">Klimatpåverkan tekniska system</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--awl-gray); margin-bottom: 1rem;">
+                    Schablonvärden för installationssystem (ej del av klimatdeklaration 2025, men ingår från 2027).
+                </p>
+                <table class="schablon-table">
+                    <thead>
+                        <tr>
+                            <th>System</th>
+                            <th>kg CO₂e/m² BTA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>VS (värme & sanitet)</td>
+                            <td class="value">5-12</td>
+                        </tr>
+                        <tr>
+                            <td>Ventilation</td>
+                            <td class="value">5-10</td>
+                        </tr>
+                        <tr>
+                            <td>El</td>
+                            <td class="value">3-8</td>
+                        </tr>
+                        <tr>
+                            <td>Hiss (per hiss)</td>
+                            <td class="value">2-5</td>
+                        </tr>
+                        <tr>
+                            <td>Solceller</td>
+                            <td class="value">4-8</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Totalt installationer</strong></td>
+                            <td class="value"><strong>20-40</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="schablon-source">
+                    Källa: SBUF rapport "Klimatpåverkan från installationssystem" (2023)
+                </div>
+            </div>
+
+            <!-- Area-omräkningar -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📐</div>
+                    <div>
+                        <div class="card-title">Area-omräkning<span class="schablon-badge">Schablon</span></div>
+                        <div class="card-subtitle">Typiska förhållanden mellan areor</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--awl-gray); margin-bottom: 1rem;">
+                    Schablonmässiga omräkningsfaktorer för flerbostadshus. Varierar med planlösning och väggutförande.
+                </p>
+                <table class="schablon-table">
+                    <thead>
+                        <tr>
+                            <th>Omräkning</th>
+                            <th>Faktor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BRA / BTA</td>
+                            <td class="value">0.85-0.90</td>
+                        </tr>
+                        <tr>
+                            <td>BOA / BRA</td>
+                            <td class="value">0.75-0.85</td>
+                        </tr>
+                        <tr>
+                            <td>BOA / BTA</td>
+                            <td class="value">0.65-0.75</td>
+                        </tr>
+                        <tr>
+                            <td>A<sub>temp</sub> / BTA</td>
+                            <td class="value">0.80-0.90</td>
+                        </tr>
+                        <tr>
+                            <td>Kommunikation / BTA</td>
+                            <td class="value">0.10-0.15</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="info-box">
+                    Höga tal = effektivare planlösning. Kommunikationsytor (trapphus, korridorer) brukar ligga på 10-15% av BTA.
+                </div>
+            </div>
+
+            <!-- Byggkostnad schablon -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💰</div>
+                    <div>
+                        <div class="card-title">Produktionskostnad<span class="schablon-badge">Schablon</span></div>
+                        <div class="card-subtitle">kr/m² BTA (exkl. mark, moms)</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--awl-gray); margin-bottom: 1rem;">
+                    Ungefärliga produktionskostnader. Varierar kraftigt med läge, konjunktur och komplexitet.
+                </p>
+                <table class="schablon-table">
+                    <thead>
+                        <tr>
+                            <th>Byggnadstyp</th>
+                            <th>kr/m² BTA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Flerbostadshus, normal</td>
+                            <td class="value">35 000 – 50 000</td>
+                        </tr>
+                        <tr>
+                            <td>Flerbostadshus, hög standard</td>
+                            <td class="value">50 000 – 70 000</td>
+                        </tr>
+                        <tr>
+                            <td>Kontor, normal</td>
+                            <td class="value">30 000 – 45 000</td>
+                        </tr>
+                        <tr>
+                            <td>Skola</td>
+                            <td class="value">40 000 – 55 000</td>
+                        </tr>
+                        <tr>
+                            <td>Förskola</td>
+                            <td class="value">45 000 – 60 000</td>
+                        </tr>
+                        <tr>
+                            <td>Småhus (totalentreprenad)</td>
+                            <td class="value">28 000 – 45 000</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="schablon-source">
+                    Indikativa värden 2024/2025. Exklusive markförvärv, anslutningsavgifter och moms.
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -1208,6 +1641,18 @@
                 info.textContent = `Med två oberoende vägar: max ${meter} m till närmaste.`;
                 info.className = 'info-box success';
             }
+        }
+
+        // Klimatutsläpp beräkning (ny)
+        function calcKlimat() {
+            const schablon = parseFloat(document.getElementById('klimat-typ').value) || 340;
+            const bta = parseFloat(document.getElementById('klimat-bta').value) || 0;
+            
+            const totalKg = schablon * bta;
+            const totalTon = totalKg / 1000;
+            
+            document.getElementById('klimat-result').textContent = totalTon.toFixed(0) + ' ton CO₂e';
+            document.getElementById('klimat-hint').textContent = `${schablon} kg/m² × ${bta.toLocaleString('sv-SE')} m² BTA`;
         }
 
         // Initiera vid sidladdning
