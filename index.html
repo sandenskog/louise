@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÅWL Verktygslåda</title>
+    <style>
+        :root {
+            --awl-dark: #1a1a2e;
+            --awl-accent: #e94560;
+            --awl-light: #f5f5f7;
+            --awl-gray: #6c757d;
+            --awl-white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--awl-light);
+            color: var(--awl-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--awl-dark);
+            padding: 2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--awl-white);
+            letter-spacing: 0.3em;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--awl-accent);
+        }
+
+        .tagline {
+            color: var(--awl-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--awl-dark);
+        }
+
+        .intro p {
+            color: var(--awl-gray);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--awl-white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--awl-light);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--awl-accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            color: var(--awl-gray);
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: var(--awl-dark);
+        }
+
+        .input-group small {
+            color: var(--awl-gray);
+            font-size: 0.75rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--awl-accent);
+        }
+
+        .unit {
+            font-size: 0.85rem;
+            color: var(--awl-gray);
+            min-width: 40px;
+        }
+
+        .result {
+            background: linear-gradient(135deg, var(--awl-dark) 0%, #2d2d44 100%);
+            color: var(--awl-white);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .result-hint {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 0.75rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .info-box.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .info-box.danger {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: var(--awl-light);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: var(--awl-accent);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--awl-gray);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ÅWL<span>.</span></div>
+        <div class="tagline">Arkitekter</div>
+    </header>
+
+    <main>
+        <div class="intro">
+            <h1>Arkitektens Verktygslåda</h1>
+            <p>Interaktiva beräkningsverktyg för vardagen</p>
+        </div>
+
+        <div class="grid">
+            <!-- BTA/BRA/BOA Beräkning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📐</div>
+                    <div>
+                        <div class="card-title">Areaberäkning</div>
+                        <div class="card-subtitle">BTA, BRA, BOA, LOA enligt SS 21054:2020</div>
+                    </div>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(this, 'area-bta')">BTA</button>
+                    <button class="tab" onclick="switchTab(this, 'area-bra')">BRA</button>
+                    <button class="tab" onclick="switchTab(this, 'area-boa')">BOA</button>
+                </div>
+                <div id="area-bta" class="tab-content active">
+                    <div class="input-group">
+                        <label>Ytterväggsmått (utvändigt)</label>
+                        <div class="input-row">
+                            <input type="number" id="bta-length" placeholder="Längd" oninput="calcBTA()">
+                            <span class="unit">×</span>
+                            <input type="number" id="bta-width" placeholder="Bredd" oninput="calcBTA()">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Antal våningar</label>
+                        <input type="number" id="bta-floors" value="1" min="1" oninput="calcBTA()">
+                    </div>
+                    <div class="result">
+                        <div class="result-label">Bruttoarea (BTA)</div>
+                        <div class="result-value" id="bta-result">0 m²</div>
+                        <div class="result-hint">Area mätt från utsida yttervägg</div>
+                    </div>
+                </div>
+                <div id="area-bra" class="tab-content">
+                    <div class="input-group">
+                        <label>BTA (Bruttoarea)</label>
+                        <div class="input-row">
+                            <input type="number" id="bra-bta" placeholder="BTA" oninput="calcBRA()">
+                            <span class="unit">m²</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Väggtjocklek (ytterväggar)</label>
+                        <div class="input-row">
+                            <input type="number" id="bra-wall" value="300" oninput="calcBRA()">
+                            <span class="unit">mm</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Total väggomkrets</label>
+                        <div class="input-row">
+                            <input type="number" id="bra-perimeter" placeholder="Omkrets" oninput="calcBRA()">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="result">
+                        <div class="result-label">Bruksarea (BRA)</div>
+                        <div class="result-value" id="bra-result">0 m²</div>
+                        <div class="result-hint">BTA minus ytterväggar</div>
+                    </div>
+                </div>
+                <div id="area-boa" class="tab-content">
+                    <div class="input-group">
+                        <label>BRA (Bruksarea)</label>
+                        <div class="input-row">
+                            <input type="number" id="boa-bra" placeholder="BRA" oninput="calcBOA()">
+                            <span class="unit">m²</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Biutrymmen (förråd, teknik etc.)</label>
+                        <div class="input-row">
+                            <input type="number" id="boa-bi" placeholder="0" value="0" oninput="calcBOA()">
+                            <span class="unit">m²</span>
+                        </div>
+                    </div>
+                    <div class="result">
+                        <div class="result-label">Boarea (BOA)</div>
+                        <div class="result-value" id="boa-result">0 m²</div>
+                        <div class="result-hint">BRA minus biutrymmen</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formfaktor -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🔷</div>
+                    <div>
+                        <div class="card-title">Formfaktor</div>
+                        <div class="card-subtitle">Klimatskalets area / Uppvärmd volym (A/V)</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Klimatskalets area (tak + väggar + golv mot mark)</label>
+                    <div class="input-row">
+                        <input type="number" id="ff-area" placeholder="Area" oninput="calcFormfaktor()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Uppvärmd volym (A<sub>temp</sub>)</label>
+                    <div class="input-row">
+                        <input type="number" id="ff-volume" placeholder="Volym" oninput="calcFormfaktor()">
+                        <span class="unit">m³</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Formfaktor</div>
+                    <div class="result-value" id="ff-result">0</div>
+                </div>
+                <div class="info-box" id="ff-info">
+                    Ange värden för att se bedömning. Lägre formfaktor = energieffektivare.
+                </div>
+            </div>
+
+            <!-- Exploateringstal -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏗️</div>
+                    <div>
+                        <div class="card-title">Exploateringstal</div>
+                        <div class="card-subtitle">Byggrätt och exploatering</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Total BTA byggnader</label>
+                    <div class="input-row">
+                        <input type="number" id="exp-bta" placeholder="BTA" oninput="calcExploatering()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fastighetsarea (tomtarea)</label>
+                    <div class="input-row">
+                        <input type="number" id="exp-tomt" placeholder="Tomtarea" oninput="calcExploatering()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Exploateringstal (e)</div>
+                    <div class="result-value" id="exp-result">0</div>
+                    <div class="result-hint" id="exp-hint">BTA / Tomtarea</div>
+                </div>
+            </div>
+
+            <!-- Dagsljusberäkning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">☀️</div>
+                    <div>
+                        <div class="card-title">Dagsljus & Fönsterarea</div>
+                        <div class="card-subtitle">BBR-krav på dagsljus</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Rummets golvarea</label>
+                    <div class="input-row">
+                        <input type="number" id="dj-floor" placeholder="Golvarea" oninput="calcDagsljus()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fönsterarea (glasyta)</label>
+                    <div class="input-row">
+                        <input type="number" id="dj-window" placeholder="Fönsterarea" oninput="calcDagsljus()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Fönsterandel av golvarea</div>
+                    <div class="result-value" id="dj-result">0 %</div>
+                </div>
+                <div class="info-box" id="dj-info">
+                    BBR rekommenderar minst 10% glasarea av golvarea för bostäder.
+                </div>
+            </div>
+
+            <!-- Trappberäkning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🪜</div>
+                    <div>
+                        <div class="card-title">Trappberäkning</div>
+                        <div class="card-subtitle">Steghöjd, stegdjup och steglängd</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Våningshöjd (golv till golv)</label>
+                    <div class="input-row">
+                        <input type="number" id="trapp-hojd" placeholder="2700" oninput="calcTrapp()">
+                        <span class="unit">mm</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Önskat stegdjup</label>
+                    <div class="input-row">
+                        <input type="number" id="trapp-djup" value="250" oninput="calcTrapp()">
+                        <span class="unit">mm</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Beräknad trappa</div>
+                    <div class="result-value" id="trapp-result">-</div>
+                </div>
+                <div class="info-box" id="trapp-info">
+                    Stegformel: 2h + b = 630 mm (±20 mm)
+                </div>
+            </div>
+
+            <!-- Ramplutning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">♿</div>
+                    <div>
+                        <div class="card-title">Ramplutning</div>
+                        <div class="card-subtitle">Tillgänglighet enligt BBR</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Höjdskillnad</label>
+                    <div class="input-row">
+                        <input type="number" id="ramp-hojd" placeholder="Höjd" oninput="calcRamp()">
+                        <span class="unit">mm</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Horisontell längd</label>
+                    <div class="input-row">
+                        <input type="number" id="ramp-langd" placeholder="Längd" oninput="calcRamp()">
+                        <span class="unit">mm</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Lutning</div>
+                    <div class="result-value" id="ramp-result">1:0</div>
+                </div>
+                <div class="info-box" id="ramp-info">
+                    Max 1:12 för ramper &lt;6m. Max 1:20 för längre sträckor.
+                </div>
+            </div>
+
+            <!-- U-värde -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌡️</div>
+                    <div>
+                        <div class="card-title">U-värde & Värmeförlust</div>
+                        <div class="card-subtitle">Transmission genom byggdel</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>U-värde</label>
+                    <div class="input-row">
+                        <input type="number" id="u-value" step="0.01" placeholder="0.15" oninput="calcUvarde()">
+                        <span class="unit">W/m²K</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Byggdelsarea</label>
+                    <div class="input-row">
+                        <input type="number" id="u-area" placeholder="Area" oninput="calcUvarde()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Temperaturskillnad (inne-ute)</label>
+                    <div class="input-row">
+                        <input type="number" id="u-temp" value="30" oninput="calcUvarde()">
+                        <span class="unit">°C</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Värmeförlust</div>
+                    <div class="result-value" id="u-result">0 W</div>
+                    <div class="result-hint">P = U × A × ΔT</div>
+                </div>
+            </div>
+
+            <!-- Parkeringstal -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚗</div>
+                    <div>
+                        <div class="card-title">Parkeringstal</div>
+                        <div class="card-subtitle">Antal p-platser för bostäder</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Antal lägenheter</label>
+                    <input type="number" id="park-lgh" placeholder="Antal" oninput="calcParkering()">
+                </div>
+                <div class="input-group">
+                    <label>Parkeringstal (platser/lägenhet)</label>
+                    <div class="input-row">
+                        <input type="number" id="park-tal" step="0.1" value="0.7" oninput="calcParkering()">
+                        <span class="unit">st/lgh</span>
+                    </div>
+                    <small>Vanligt: 0.5-1.0 i stad, 1.0-1.5 utanför</small>
+                </div>
+                <div class="result">
+                    <div class="result-label">Antal parkeringsplatser</div>
+                    <div class="result-value" id="park-result">0 st</div>
+                </div>
+                <div class="input-group" style="margin-top: 1rem;">
+                    <label>Cykelplatser (2.0 per lägenhet)</label>
+                    <div class="result-value" id="cykel-result" style="color: var(--awl-dark);">0 st</div>
+                </div>
+            </div>
+
+            <!-- Grönytefaktor -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌿</div>
+                    <div>
+                        <div class="card-title">Grönytefaktor (GYF)</div>
+                        <div class="card-subtitle">Ekologiskt effektiv yta</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Fastighetsarea</label>
+                    <div class="input-row">
+                        <input type="number" id="gyf-tomt" placeholder="Tomtarea" oninput="calcGYF()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Växtbädd på mark &gt;800mm djup</label>
+                    <div class="input-row">
+                        <input type="number" id="gyf-1" value="0" oninput="calcGYF()">
+                        <span class="unit">m² (×1.0)</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Växtbädd på bjälklag &gt;600mm</label>
+                    <div class="input-row">
+                        <input type="number" id="gyf-07" value="0" oninput="calcGYF()">
+                        <span class="unit">m² (×0.7)</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Gräs på mark</label>
+                    <div class="input-row">
+                        <input type="number" id="gyf-06" value="0" oninput="calcGYF()">
+                        <span class="unit">m² (×0.6)</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Hårdgjord yta (plattor med fog)</label>
+                    <div class="input-row">
+                        <input type="number" id="gyf-02" value="0" oninput="calcGYF()">
+                        <span class="unit">m² (×0.2)</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Grönytefaktor</div>
+                    <div class="result-value" id="gyf-result">0</div>
+                </div>
+                <div class="info-box" id="gyf-info">
+                    Mål ofta GYF ≥ 0.5 för bostäder i detaljplan.
+                </div>
+            </div>
+
+            <!-- Ljudisolering -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🔇</div>
+                    <div>
+                        <div class="card-title">Ljudkrav bostäder</div>
+                        <div class="card-subtitle">BBR:s minimikrav för ljudklass C</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Välj byggdel</label>
+                    <select id="ljud-typ" onchange="showLjudkrav()">
+                        <option value="vagg-lgh">Vägg mellan lägenheter</option>
+                        <option value="bjalklag">Bjälklag mellan lägenheter</option>
+                        <option value="vagg-trapphus">Vägg mot trapphus</option>
+                        <option value="yttervagg">Yttervägg mot trafikbuller</option>
+                        <option value="dorr">Ytterdörr till lägenhet</option>
+                    </select>
+                </div>
+                <div class="result">
+                    <div class="result-label">Ljudkrav (Ljudklass C)</div>
+                    <div class="result-value" id="ljud-result">R'w ≥ 53 dB</div>
+                </div>
+                <div class="info-box" id="ljud-info">
+                    Luftljudsisolering R'w ≥ 53 dB mellan lägenheter.
+                </div>
+            </div>
+
+            <!-- Brandceller -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🔥</div>
+                    <div>
+                        <div class="card-title">Brandcellsstorlek</div>
+                        <div class="card-subtitle">Max storlek enligt BBR</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Verksamhetsklass</label>
+                    <select id="brand-vk" onchange="showBrandkrav()">
+                        <option value="1">Vk 1 - Industri utan övernattning</option>
+                        <option value="2a">Vk 2A - Kontor, skola</option>
+                        <option value="2b">Vk 2B - Samlingslokaler ≤150 pers</option>
+                        <option value="3" selected>Vk 3 - Bostäder</option>
+                        <option value="4">Vk 4 - Hotell</option>
+                        <option value="5a">Vk 5A - Vårdlokal dagverksamhet</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Antal våningar i byggnad</label>
+                    <select id="brand-vaningar" onchange="showBrandkrav()">
+                        <option value="1-2">1-2 våningar</option>
+                        <option value="3-8" selected>3-8 våningar</option>
+                        <option value="9+">9+ våningar (Br0)</option>
+                    </select>
+                </div>
+                <div class="result">
+                    <div class="result-label">Max brandcellsstorlek</div>
+                    <div class="result-value" id="brand-result">200 m²</div>
+                </div>
+                <div class="info-box" id="brand-info">
+                    Bostäder (Vk3): Varje lägenhet egen brandcell. Br1 för 3-8 vån.
+                </div>
+            </div>
+
+            <!-- Rumshöjd -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📏</div>
+                    <div>
+                        <div class="card-title">Rumshöjd & Volym</div>
+                        <div class="card-subtitle">BBR-krav och rumsvolym</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Rumstyp</label>
+                    <select id="rum-typ" onchange="showRumskrav()">
+                        <option value="bostad">Bostadsrum</option>
+                        <option value="kok">Kök i bostad</option>
+                        <option value="hygien">Hygienrum</option>
+                        <option value="kontor">Kontor</option>
+                        <option value="snett">Snedtak (mätpunkt)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Golvarea</label>
+                    <div class="input-row">
+                        <input type="number" id="rum-area" placeholder="Area" oninput="calcRumsvolym()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Rumshöjd</label>
+                    <div class="input-row">
+                        <input type="number" id="rum-hojd" step="0.01" placeholder="2.40" oninput="calcRumsvolym()">
+                        <span class="unit">m</span>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="result-label">Rumsvolym</div>
+                    <div class="result-value" id="rum-result">0 m³</div>
+                </div>
+                <div class="info-box" id="rum-info">
+                    Bostadsrum: minst 2.40 m i huvuddelen, 2.10 m övriga delar.
+                </div>
+            </div>
+
+            <!-- Energi -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⚡</div>
+                    <div>
+                        <div class="card-title">Energikrav</div>
+                        <div class="card-subtitle">BBR primärenergital</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Klimatzon</label>
+                    <select id="energi-zon">
+                        <option value="1">Zon I (Norrbotten, Västerbotten)</option>
+                        <option value="2">Zon II (Jämtland, Västernorrland m.fl.)</option>
+                        <option value="3" selected>Zon III (Svealand, Götaland)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Byggnadstyp</label>
+                    <select id="energi-typ" onchange="showEnergikrav()">
+                        <option value="flerbostad">Flerbostadshus</option>
+                        <option value="smahus-el">Småhus - elvärme</option>
+                        <option value="smahus-annat">Småhus - annat</option>
+                        <option value="lokal">Lokaler</option>
+                    </select>
+                </div>
+                <div class="result">
+                    <div class="result-label">Max primärenergital (EP<sub>pet</sub>)</div>
+                    <div class="result-value" id="energi-result">75 kWh/m²</div>
+                    <div class="result-hint">A<sub>temp</sub> och år</div>
+                </div>
+                <div class="info-box" id="energi-info">
+                    Flerbostadshus zon III: EP<sub>pet</sub> ≤ 75 kWh/m² A<sub>temp</sub>.
+                </div>
+            </div>
+
+            <!-- Snabbkalkyl lägenhetsfördelning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏠</div>
+                    <div>
+                        <div class="card-title">Lägenhetsfördelning</div>
+                        <div class="card-subtitle">Uppskatta antal lägenheter från BOA</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Total BOA</label>
+                    <div class="input-row">
+                        <input type="number" id="lgh-boa" placeholder="BOA" oninput="calcLgh()">
+                        <span class="unit">m²</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Medelstorlek lägenhet</label>
+                    <div class="input-row">
+                        <input type="number" id="lgh-snitt" value="70" oninput="calcLgh()">
+                        <span class="unit">m²</span>
+                    </div>
+                    <small>Typiskt 55-75 m² för blandad fördelning</small>
+                </div>
+                <div class="result">
+                    <div class="result-label">Uppskattat antal lägenheter</div>
+                    <div class="result-value" id="lgh-result">0 st</div>
+                </div>
+            </div>
+
+            <!-- Avstånd utrymning -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚪</div>
+                    <div>
+                        <div class="card-title">Utrymningsavstånd</div>
+                        <div class="card-subtitle">Max gångavstånd till utrymningsväg</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Verksamhetsklass</label>
+                    <select id="utrym-vk" onchange="showUtrymning()">
+                        <option value="1">Vk 1 - Industri</option>
+                        <option value="2a">Vk 2A - Kontor</option>
+                        <option value="2b">Vk 2B - Samlingslokal</option>
+                        <option value="3" selected>Vk 3 - Bostäder</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Antal utrymningsvägar</label>
+                    <select id="utrym-antal" onchange="showUtrymning()">
+                        <option value="1">1 utrymningsväg</option>
+                        <option value="2" selected>2+ oberoende utrymningsvägar</option>
+                    </select>
+                </div>
+                <div class="result">
+                    <div class="result-label">Max gångavstånd</div>
+                    <div class="result-value" id="utrym-result">45 m</div>
+                </div>
+                <div class="info-box" id="utrym-info">
+                    Med 2 oberoende utrymningsvägar: max 45 m i bostäder.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>ÅWL Arkitekter | Intern verktygslåda | Baserat på BBR, SS 21054:2020 m.fl.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">Kontrollera alltid mot gällande regelverk</p>
+    </footer>
+
+    <script>
+        // Tab switching
+        function switchTab(btn, tabId) {
+            const card = btn.closest('.card');
+            card.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // BTA Calculation
+        function calcBTA() {
+            const length = parseFloat(document.getElementById('bta-length').value) || 0;
+            const width = parseFloat(document.getElementById('bta-width').value) || 0;
+            const floors = parseFloat(document.getElementById('bta-floors').value) || 1;
+            const bta = length * width * floors;
+            document.getElementById('bta-result').textContent = bta.toFixed(1) + ' m²';
+        }
+
+        // BRA Calculation
+        function calcBRA() {
+            const bta = parseFloat(document.getElementById('bra-bta').value) || 0;
+            const wall = parseFloat(document.getElementById('bra-wall').value) || 0;
+            const perimeter = parseFloat(document.getElementById('bra-perimeter').value) || 0;
+            const wallArea = (wall / 1000) * perimeter;
+            const bra = bta - wallArea;
+            document.getElementById('bra-result').textContent = Math.max(0, bra).toFixed(1) + ' m²';
+        }
+
+        // BOA Calculation
+        function calcBOA() {
+            const bra = parseFloat(document.getElementById('boa-bra').value) || 0;
+            const bi = parseFloat(document.getElementById('boa-bi').value) || 0;
+            const boa = bra - bi;
+            document.getElementById('boa-result').textContent = Math.max(0, boa).toFixed(1) + ' m²';
+        }
+
+        // Formfaktor
+        function calcFormfaktor() {
+            const area = parseFloat(document.getElementById('ff-area').value) || 0;
+            const volume = parseFloat(document.getElementById('ff-volume').value) || 0;
+            const info = document.getElementById('ff-info');
+
+            if (volume > 0) {
+                const ff = area / volume;
+                document.getElementById('ff-result').textContent = ff.toFixed(3);
+
+                if (ff < 0.5) {
+                    info.className = 'info-box success';
+                    info.textContent = 'Utmärkt! Mycket kompakt form, energieffektiv.';
+                } else if (ff < 0.7) {
+                    info.className = 'info-box';
+                    info.textContent = 'Bra formfaktor för flerbostadshus.';
+                } else if (ff < 1.0) {
+                    info.className = 'info-box';
+                    info.textContent = 'Typisk för småhus eller mindre byggnader.';
+                } else {
+                    info.className = 'info-box danger';
+                    info.textContent = 'Hög formfaktor - ger högre energiförluster.';
+                }
+            } else {
+                document.getElementById('ff-result').textContent = '0';
+            }
+        }
+
+        // Exploateringstal
+        function calcExploatering() {
+            const bta = parseFloat(document.getElementById('exp-bta').value) || 0;
+            const tomt = parseFloat(document.getElementById('exp-tomt').value) || 0;
+            const hint = document.getElementById('exp-hint');
+
+            if (tomt > 0) {
+                const e = bta / tomt;
+                document.getElementById('exp-result').textContent = e.toFixed(2);
+
+                if (e < 0.5) {
+                    hint.textContent = 'Låg exploatering (villaområde)';
+                } else if (e < 1.0) {
+                    hint.textContent = 'Medel exploatering (radhus/låga flerbostadshus)';
+                } else if (e < 2.0) {
+                    hint.textContent = 'Hög exploatering (stadsbebyggelse)';
+                } else {
+                    hint.textContent = 'Mycket hög exploatering (tät stad)';
+                }
+            } else {
+                document.getElementById('exp-result').textContent = '0';
+            }
+        }
+
+        // Dagsljus
+        function calcDagsljus() {
+            const floor = parseFloat(document.getElementById('dj-floor').value) || 0;
+            const win = parseFloat(document.getElementById('dj-window').value) || 0;
+            const info = document.getElementById('dj-info');
+
+            if (floor > 0) {
+                const percent = (win / floor) * 100;
+                document.getElementById('dj-result').textContent = percent.toFixed(1) + ' %';
+
+                if (percent >= 10) {
+                    info.className = 'info-box success';
+                    info.textContent = 'OK! Uppfyller tumregeln 10% glasarea.';
+                } else {
+                    info.className = 'info-box danger';
+                    info.textContent = 'Under 10% - kan kräva dagsljussimulering för att verifiera.';
+                }
+            } else {
+                document.getElementById('dj-result').textContent = '0 %';
+            }
+        }
+
+        // Trappberäkning
+        function calcTrapp() {
+            const hojd = parseFloat(document.getElementById('trapp-hojd').value) || 0;
+            const djup = parseFloat(document.getElementById('trapp-djup').value) || 250;
+            const info = document.getElementById('trapp-info');
+
+            if (hojd > 0) {
+                // Beräkna optimal steghöjd från stegformeln
+                const optimalH = (630 - djup) / 2;
+                const antalSteg = Math.round(hojd / optimalH);
+                const faktiskH = hojd / antalSteg;
+                const stegformel = 2 * faktiskH + djup;
+                const totalLangd = (antalSteg - 1) * djup;
+
+                document.getElementById('trapp-result').textContent =
+                    antalSteg + ' steg á ' + faktiskH.toFixed(0) + '×' + djup + ' mm';
+
+                if (stegformel >= 610 && stegformel <= 650) {
+                    info.className = 'info-box success';
+                    info.textContent = `Stegformel: ${stegformel.toFixed(0)} mm ✓ | Total längd: ${(totalLangd/1000).toFixed(2)} m`;
+                } else {
+                    info.className = 'info-box danger';
+                    info.textContent = `Stegformel: ${stegformel.toFixed(0)} mm (ska vara 610-650) | Justera stegdjup`;
+                }
+            }
+        }
+
+        // Ramplutning
+        function calcRamp() {
+            const hojd = parseFloat(document.getElementById('ramp-hojd').value) || 0;
+            const langd = parseFloat(document.getElementById('ramp-langd').value) || 0;
+            const info = document.getElementById('ramp-info');
+
+            if (hojd > 0 && langd > 0) {
+                const ratio = langd / hojd;
+                document.getElementById('ramp-result').textContent = '1:' + ratio.toFixed(1);
+
+                const procent = (hojd / langd) * 100;
+
+                if (ratio >= 20) {
+                    info.className = 'info-box success';
+                    info.textContent = `${procent.toFixed(1)}% lutning - OK för alla ramper.`;
+                } else if (ratio >= 12) {
+                    info.className = 'info-box';
+                    info.textContent = `${procent.toFixed(1)}% lutning - OK för ramper <6m med vilplan.`;
+                } else {
+                    info.className = 'info-box danger';
+                    info.textContent = `${procent.toFixed(1)}% lutning - För brant! Max 1:12 (8.3%).`;
+                }
+            }
+        }
+
+        // U-värde
+        function calcUvarde() {
+            const u = parseFloat(document.getElementById('u-value').value) || 0;
+            const area = parseFloat(document.getElementById('u-area').value) || 0;
+            const temp = parseFloat(document.getElementById('u-temp').value) || 0;
+
+            const watt = u * area * temp;
+            document.getElementById('u-result').textContent = watt.toFixed(0) + ' W';
+        }
+
+        // Parkering
+        function calcParkering() {
+            const lgh = parseFloat(document.getElementById('park-lgh').value) || 0;
+            const tal = parseFloat(document.getElementById('park-tal').value) || 0;
+
+            const platser = Math.ceil(lgh * tal);
+            const cyklar = Math.ceil(lgh * 2);
+
+            document.getElementById('park-result').textContent = platser + ' st';
+            document.getElementById('cykel-result').textContent = cyklar + ' st';
+        }
+
+        // GYF
+        function calcGYF() {
+            const tomt = parseFloat(document.getElementById('gyf-tomt').value) || 0;
+            const g1 = parseFloat(document.getElementById('gyf-1').value) || 0;
+            const g07 = parseFloat(document.getElementById('gyf-07').value) || 0;
+            const g06 = parseFloat(document.getElementById('gyf-06').value) || 0;
+            const g02 = parseFloat(document.getElementById('gyf-02').value) || 0;
+            const info = document.getElementById('gyf-info');
+
+            if (tomt > 0) {
+                const ekoArea = g1 * 1.0 + g07 * 0.7 + g06 * 0.6 + g02 * 0.2;
+                const gyf = ekoArea / tomt;
+                document.getElementById('gyf-result').textContent = gyf.toFixed(2);
+
+                if (gyf >= 0.5) {
+                    info.className = 'info-box success';
+                    info.textContent = 'Uppfyller vanligt mål GYF ≥ 0.5';
+                } else if (gyf >= 0.4) {
+                    info.className = 'info-box';
+                    info.textContent = 'Nära målet - överväg fler gröna ytor.';
+                } else {
+                    info.className = 'info-box danger';
+                    info.textContent = 'Under vanligt krav - lägg till mer grönska.';
+                }
+            }
+        }
+
+        // Ljudkrav
+        function showLjudkrav() {
+            const typ = document.getElementById('ljud-typ').value;
+            const result = document.getElementById('ljud-result');
+            const info = document.getElementById('ljud-info');
+
+            const krav = {
+                'vagg-lgh': { r: "R'w ≥ 53 dB", text: 'Luftljudsisolering mellan lägenheter.' },
+                'bjalklag': { r: "R'w ≥ 53 dB, L'n,w ≤ 56 dB", text: 'Luft- och stegljudskrav mellan lägenheter.' },
+                'vagg-trapphus': { r: "R'w ≥ 48 dB", text: 'Lägre krav mot trapphus/korridor.' },
+                'yttervagg': { r: "Beror på trafiknivå", text: 'Krav sätts utifrån bullerutredning (ofta 30-35 dB ekvivalent).' },
+                'dorr': { r: "R'w ≥ 35 dB", text: 'Lägenhetsdörr till trapphus.' }
+            };
+
+            result.textContent = krav[typ].r;
+            info.textContent = krav[typ].text;
+        }
+
+        // Brandkrav
+        function showBrandkrav() {
+            const vk = document.getElementById('brand-vk').value;
+            const van = document.getElementById('brand-vaningar').value;
+            const result = document.getElementById('brand-result');
+            const info = document.getElementById('brand-info');
+
+            // Förenklad logik
+            let maxArea = '';
+            let infoText = '';
+
+            if (vk === '3') {
+                maxArea = 'Lägenhet = egen brandcell';
+                const br = van === '1-2' ? 'Br2' : (van === '3-8' ? 'Br1' : 'Br0');
+                infoText = `Bostäder: Varje lägenhet egen brandcell. Byggnadsklass ${br}.`;
+            } else if (vk === '2a' || vk === '2b') {
+                maxArea = van === '9+' ? '1000 m² (Br0)' : '1250 m²';
+                infoText = 'Kontor/samlingslokaler med sprinkler kan ha större celler.';
+            } else if (vk === '1') {
+                maxArea = '2500-5000 m²';
+                infoText = 'Industri - storlek beror på brandbelastning och sprinkler.';
+            } else if (vk === '4') {
+                maxArea = 'Rum = egen brandcell';
+                infoText = 'Hotellrum: varje rum egen brandcell. Korridor EI30/EI60.';
+            } else if (vk === '5a') {
+                maxArea = '200-400 m²';
+                infoText = 'Vårdlokaler kräver små brandceller pga utrymning.';
+            }
+
+            result.textContent = maxArea;
+            info.textContent = infoText;
+        }
+
+        // Rumshöjd
+        function showRumskrav() {
+            const typ = document.getElementById('rum-typ').value;
+            const info = document.getElementById('rum-info');
+
+            const krav = {
+                'bostad': 'Bostadsrum: minst 2.40 m i huvuddelen, 2.10 m övriga delar.',
+                'kok': 'Kök: minst 2.30 m, vid köksinredning 2.10 m.',
+                'hygien': 'Hygienrum: minst 2.10 m.',
+                'kontor': 'Arbetsrum: minst 2.70 m rekommenderat, 2.40 m minimum.',
+                'snett': 'Snedtak: Mätvärd area räknas där takhöjd ≥ 1.90 m.'
+            };
+
+            info.textContent = krav[typ];
+            calcRumsvolym();
+        }
+
+        function calcRumsvolym() {
+            const area = parseFloat(document.getElementById('rum-area').value) || 0;
+            const hojd = parseFloat(document.getElementById('rum-hojd').value) || 0;
+            const volym = area * hojd;
+            document.getElementById('rum-result').textContent = volym.toFixed(1) + ' m³';
+        }
+
+        // Energikrav
+        function showEnergikrav() {
+            const zon = document.getElementById('energi-zon').value;
+            const typ = document.getElementById('energi-typ').value;
+            const result = document.getElementById('energi-result');
+            const info = document.getElementById('energi-info');
+
+            // BBR 29 (2022) krav - förenklad tabell
+            const krav = {
+                'flerbostad': { '1': 95, '2': 85, '3': 75 },
+                'smahus-el': { '1': 95, '2': 85, '3': 75 },
+                'smahus-annat': { '1': 115, '2': 105, '3': 90 },
+                'lokal': { '1': 105, '2': 90, '3': 80 }
+            };
+
+            const ep = krav[typ][zon];
+            result.textContent = ep + ' kWh/m²';
+
+            const typText = {
+                'flerbostad': 'Flerbostadshus',
+                'smahus-el': 'Småhus med elvärme',
+                'smahus-annat': 'Småhus med annat',
+                'lokal': 'Lokaler'
+            };
+
+            info.textContent = `${typText[typ]} zon ${zon}: EPpet ≤ ${ep} kWh/m² Atemp.`;
+        }
+
+        // Lägenhetsfördelning
+        function calcLgh() {
+            const boa = parseFloat(document.getElementById('lgh-boa').value) || 0;
+            const snitt = parseFloat(document.getElementById('lgh-snitt').value) || 70;
+
+            if (snitt > 0) {
+                const antal = Math.floor(boa / snitt);
+                document.getElementById('lgh-result').textContent = antal + ' st';
+            }
+        }
+
+        // Utrymning
+        function showUtrymning() {
+            const vk = document.getElementById('utrym-vk').value;
+            const antal = document.getElementById('utrym-antal').value;
+            const result = document.getElementById('utrym-result');
+            const info = document.getElementById('utrym-info');
+
+            // Gångavstånd i meter
+            const avstand = {
+                '1': { '1': 30, '2': 45 },
+                '2a': { '1': 30, '2': 45 },
+                '2b': { '1': 15, '2': 30 },
+                '3': { '1': 30, '2': 45 }
+            };
+
+            const meter = avstand[vk][antal];
+            result.textContent = meter + ' m';
+
+            if (antal === '1') {
+                info.textContent = `Endast en utrymningsväg: max ${meter} m gångavstånd.`;
+                info.className = 'info-box';
+            } else {
+                info.textContent = `Med två oberoende vägar: max ${meter} m till närmaste.`;
+                info.className = 'info-box success';
+            }
+        }
+
+        // Initiera vid sidladdning
+        document.addEventListener('DOMContentLoaded', function() {
+            showLjudkrav();
+            showBrandkrav();
+            showRumskrav();
+            showEnergikrav();
+            showUtrymning();
+        });
+    </script>
+</body>
+</html>
